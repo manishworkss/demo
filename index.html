@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FutureForge AI | Interactive Product Demo</title>
+    <link rel="icon" type="image/png" href="favicon-32.png">
+    <style>
+        :root {
+            --navy: #101a30;
+            --cyan: #008ca7;
+            --blue: #2465db;
+            --teal: #0bb5ab;
+            --muted: #64748b;
+            --line: #dce7eb;
+            --bg: #f7fbfc
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--navy);
+            font: 15px/1.55 system-ui, -apple-system, sans-serif;
+            background: #fff
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button,
+        a,
+        input,
+        select,
+        textarea {
+            outline-offset: 4px
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--navy);
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-weight: 650;
+            transition: border-color .15s, color .15s, background .15s
+        }
+
+        button:hover:not(:disabled) {
+            border-color: var(--cyan);
+            color: var(--cyan)
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .primary {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: white !important;
+            box-shadow: 0 5px 15px #008ca71c
+        }
+
+        .primary:hover:not(:disabled) {
+            background: #00778f;
+            border-color: #00778f
+        }
+
+        .ghost {
+            background: #edf8fa;
+            color: #08768a
+        }
+
+        .danger {
+            color: #b42318
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .brand-logo {
+            height: 38px;
+            width: auto;
+            display: block;
+            object-fit: contain
+        }
+
+        .top {
+            height: 76px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5vw;
+            gap: 12px;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .top nav,
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .top nav button {
+            border: 0
+        }
+
+        .top nav button.active-nav {
+            background: #edf8fa;
+            color: #00849d
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #087c90;
+            background: #ecfbfc;
+            border: 1px solid #b9edf1;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-weight: 700;
+            display: inline-block
+        }
+
+        .tag.partner {
+            color: #7c2d12;
+            background: #fff7ed;
+            border-color: #fed7aa
+        }
+
+        .tag.live {
+            color: #065f46;
+            background: #ecfdf5;
+            border-color: #a7f3d0
+        }
+
+        .gridbg {
+            background-image: linear-gradient(#eaf5f6 1px, transparent 1px), linear-gradient(90deg, #eaf5f6 1px, transparent 1px);
+            background-size: 36px 36px
+        }
+
+        .hero {
+            text-align: center;
+            padding: 72px 20px 52px
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1.06;
+            letter-spacing: -.05em;
+            margin: 24px auto 18px;
+            max-width: 1050px
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #008da7, #0bb5ab, #2465db);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent
+        }
+
+        .hero p {
+            font-size: clamp(17px, 2vw, 22px);
+            max-width: 820px;
+            margin: 0 auto 30px;
+            color: #475569
+        }
+
+        .hero .row {
+            justify-content: center
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 252px minmax(0, 1fr);
+            min-height: calc(100vh - 76px);
+            background: var(--bg)
+        }
+
+        aside {
+            background: #fff;
+            border-right: 1px solid var(--line);
+            padding: 24px 15px
+        }
+
+        aside button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            margin: 4px 0;
+            color: #526174
+        }
+
+        aside button.active {
+            background: #e7f7fa;
+            color: #00849d
+        }
+
+        aside small {
+            display: block;
+            padding: 0 10px;
+            margin: 18px 0 8px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            color: #8a9aac
+        }
+
+        .content {
+            padding: 35px clamp(18px, 4vw, 56px);
+            max-width: 1300px;
+            width: 100%;
+            margin: auto;
+            align-self: start
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            letter-spacing: -.045em;
+            line-height: 1.15;
+            margin-bottom: 8px
+        }
+
+        h2 {
+            font-size: 22px;
+            letter-spacing: -.025em
+        }
+
+        h3 {
+            font-size: 17px;
+            margin-bottom: 6px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 10px
+        }
+
+        .card {
+            padding: 23px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px #0f172a05;
+            margin: 16px 0
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px
+        }
+
+        .cards .card {
+            margin: 0
+        }
+
+        .stat {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--cyan)
+        }
+
+        .bar {
+            height: 9px;
+            background: #e6eef1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 10px 0
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #008da7, #16b7a3);
+            border-radius: 20px
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin: 16px 0
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            font-size: 13px
+        }
+
+        input:not([type=radio]):not([type=checkbox]),
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            border: 1px solid #cbdbe2;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 5px;
+            background: white;
+            color: var(--navy)
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px
+        }
+
+        .notice {
+            border-left: 3px solid var(--cyan);
+            background: #eef9fa;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #31616d
+        }
+
+        .error {
+            background: #fff0ef;
+            border-color: #dc594d;
+            color: #8f2820
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .step:last-child {
+            border-bottom: 0
+        }
+
+        .step .num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #eaf8fa;
+            color: #00849d;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            flex-shrink: 0
+        }
+
+        .step .info {
+            flex: 1
+        }
+
+        .step h3 {
+            margin: 0
+        }
+
+        .step p {
+            margin: 3px 0 0
+        }
+
+        .question {
+            margin: 16px 0;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        .question label {
+            font-weight: 500;
+            margin: 9px 0
+        }
+
+        .question input {
+            margin-right: 8px
+        }
+
+        .certificate {
+            text-align: center;
+            border: 6px double #008ca7;
+            padding: 32px;
+            background: linear-gradient(135deg, #fff, #effbfc);
+            border-radius: 6px
+        }
+
+        .certificate h2 {
+            font-size: 34px;
+            margin: 14px 0
+        }
+
+        .split {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .link {
+            color: #00849d;
+            font-weight: 650;
+            text-decoration: none
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .flow-node {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            background: #fbfdfe;
+            position: relative
+        }
+
+        .flow-node .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cyan);
+            background: #e6f7fa;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-bottom: 8px
+        }
+
+        .compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 14px
+        }
+
+        .compare .card {
+            margin: 0
+        }
+
+        .partner-box {
+            border: 1px dashed #f59e0b;
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 14px
+        }
+
+        .footer {
+            padding: 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                display: block
+            }
+
+            .top {
+                height: auto;
+                min-height: 65px;
+                padding: 10px 14px;
+                flex-wrap: wrap
+            }
+
+            .top nav {
+                display: none
+            }
+
+            aside {
+                display: flex;
+                gap: 5px;
+                overflow: auto;
+                padding: 8px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            aside small {
+                display: none
+            }
+
+            aside button {
+                white-space: nowrap;
+                width: auto;
+                flex-shrink: 0
+            }
+
+            .hero {
+                padding-top: 48px
+            }
+
+            .content {
+                padding: 22px 14px
+            }
+
+            .brand-logo {
+                height: 30px
+            }
+
+            .card {
+                padding: 17px
+            }
+        }
+
+        @media print {
+            .top,
+            aside,
+            .no-print,
+            .footer {
+                display: none !important
+            }
+
+            .layout {
+                display: block
+            }
+
+            .content {
+                padding: 0
+            }
+
+            .card {
+                border: 0
+            }
+
+            .certificate {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="brand" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}" role="button" tabindex="0" aria-label="FutureForge AI Home">
+            <img src="logo-brand.png" alt="FutureForge AI" class="brand-logo">
+        </div>
+        <nav>
+            <button id="nav-home" onclick="go('home')">Home</button>
+            <button id="nav-dashboard" onclick="go('dashboard')">Student Workspace</button>
+            <button id="nav-hr" onclick="go('hr')">Recruiter Portal</button>
+        </nav>
+        <div class="row">
+            <span class="tag">INTERACTIVE DEMO</span>
+            <button class="primary" onclick="go('profile')">Start Journey</button>
+        </div>
+    </header>
+    <div id="app"></div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        const fresh = () => ({
+            profile: null,
+            diagnostic: null,
+            domain: null,
+            passed: 0,
+            tries: [0, 0, 0, 0],
+            scores: [],
+            final: 0,
+            finalTries: [0, 0, 0],
+            finalScores: [],
+            shared: false,
+            interview: null,
+            events: [],
+            codeDone: {}
+        });
+
+        let S = fresh();
+        let page = 'home';
+        let quiz = null;
+        let lessonIndex = 0;
+
+        try {
+            S = Object.assign(fresh(), JSON.parse(localStorage.getItem('ff-demo-v2') || '{}'));
+        } catch (e) { }
+
+        function save() {
+            try {
+                localStorage.setItem('ff-demo-v2', JSON.stringify(S));
+            } catch (e) { }
+        }
+
+        function reset() {
+            if (confirm('Reset this local demonstration?')) {
+                S = fresh();
+                quiz = null;
+                save();
+                go('home');
+            }
+        }
+
+        function go(p) {
+            if (quiz && p !== 'quiz') {
+                if (!confirm('Leave active assessment? Leaving forfeits/submits the current attempt.')) return;
+                finish(true);
+                return;
+            }
+            page = p;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        const studentNav = [
+            ['dashboard', 'Overview'],
+            ['profile', '01 · Register & Profile'],
+            ['diagnostic', '02 · 30-Mark Diagnostic'],
+            ['report', '03 · Domain & Gap Match'],
+            ['roadmap', '04 · Locked AI Roadmap'],
+            ['final', '05 · 3-Level Final Exam'],
+            ['certificate', '06 · Certificate & Report']
+        ];
+
+        const hrNav = [
+            ['hr', 'HR Overview'],
+            ['hr_candidates', '01 · Verified Candidates'],
+            ['hr_interviews', '02 · Direct Interviews']
+        ];
+
+        const isHrPage = p => ['hr', 'hr_candidates', 'hr_interviews'].includes(p);
+
+        function header(k, t, d) {
+            return `<div class="eyebrow">${k}</div><h1>${t}</h1><p class="muted">${d}</p>`;
+        }
+
+        function btn(t, p, cl = 'primary') {
+            return `<button class="${cl}" onclick="go('${p}')">${t}</button>`;
+        }
+
+        function gate(t, p) {
+            return `<div class="card"><h3>${t}</h3><p class="muted">Complete the preceding stage to unlock this workspace.</p>${btn('Continue →', p)}</div>`;
+        }
+
+        function progress(n) {
+            return `<div class="bar"><i style="width:${Math.max(0, Math.min(n, 100))}%"></i></div>`;
+        }
+
+        function updateTopNav() {
+            ['home', 'dashboard', 'hr'].forEach(id => {
+                const el = $('nav-' + id);
+                if (!el) return;
+                const active = (id === 'home' && page === 'home')
+                    || (id === 'hr' && isHrPage(page))
+                    || (id === 'dashboard' && page !== 'home' && !isHrPage(page));
+                el.className = active ? 'active-nav' : '';
+            });
+        }
+
+        function render() {
+            updateTopNav();
+            const a = $('app');
+            if (page === 'home') {
+                a.innerHTML = `
+                <div class="gridbg">
+                    <section class="hero">
+                        <span class="tag">✧ Verified Skill-to-Interview Career Platform</span>
+                        <h1>Learn verified skills.<br>Unlock <span class="gradient">direct HR interviews.</span></h1>
+                        <p>90% of resumes are ignored without skill proof. FutureForge AI diagnoses your baseline, locks you into a mastery-verified roadmap, certifies your skills across 3 tiers, and connects you directly to hiring teams.</p>
+                        <div class="row">
+                            ${btn('Start Student Journey →', 'profile')}
+                            ${btn('Explore Student Workspace', 'dashboard', 'ghost')}
+                            ${btn('Recruiter Portal', 'hr', '')}
+                        </div>
+                    </section>
+                    <div class="content" style="padding-top:0">
+                        <div class="card">
+                            <div class="split">
+                                <span class="muted">● ● ● &nbsp; End-to-End Student-to-HR Pipeline</span>
+                                <span class="tag live">90% Mastery Verification</span>
+                            </div>
+                            <hr style="border:0;border-top:1px solid var(--line)">
+                            <div class="cards">
+                                ${[
+                                    ['01', 'Register & Baseline', 'Resume autofill + 30-mark live monitored one-attempt diagnostic'],
+                                    ['02', 'Domain & Roadmap', 'AI gap analysis + step-by-step locked roadmap with partner learning'],
+                                    ['03', 'Verify at 90%', 'Coding + dynamic harder tests on every step & 3-level final exam'],
+                                    ['04', 'Direct HR Interviews', 'Verified certificate + AI knowledge report sent to linked HRs']
+                                ].map(x => `<div class="card"><div class="stat">${x[0]}</div><h3>${x[1]}</h3><span class="muted">${x[2]}</span></div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer">FutureForge AI Interactive Walkthrough · Prototype simulation with local persistence</div>`;
+                return;
+            }
+
+            const activeNav = isHrPage(page) ? hrNav : studentNav;
+            const workflowTitle = isHrPage(page) ? 'RECRUITER WORKFLOW' : 'STUDENT WORKFLOW';
+
+            a.innerHTML = `
+            <div class="layout">
+                <aside>
+                    <small>${workflowTitle}</small>
+                    ${activeNav.map(([p, t]) => `<button class="${page === p ? 'active' : ''}" onclick="go('${p}')">${t}</button>`).join('')}
+                    <small>SWITCH MODULE</small>
+                    ${isHrPage(page) ? `<button onclick="go('dashboard')">← Student Workspace</button>` : `<button onclick="go('hr')">→ Recruiter Portal</button>`}
+                    <small>PRESENTATION CONTROLS</small>
+                    <button onclick="loadSample()">Load Completed Candidate</button>
+                    <button onclick="reset()">Reset Walkthrough</button>
+                </aside>
+                <main class="content" id="main"></main>
+            </div>`;
+            $('main').innerHTML = ({ dashboard, profile, diagnostic, report, roadmap, final: finalPage, certificate, hr, hr_candidates: hrCandidates, hr_interviews: hrInterviews, quiz: quizPage, lesson }[page] || dashboard)();
+        }
+
+        function dashboard() {
+            const next = !S.profile ? 'profile' : !S.diagnostic ? 'diagnostic' : !S.domain ? 'report' : S.passed < 4 ? 'roadmap' : S.final < 3 ? 'final' : 'certificate';
+            return header('Career Intelligence', 'Student Progression Workspace', S.profile ? `Welcome, ${esc(S.profile.name)} (${esc(S.profile.course)} · ${esc(S.profile.semester)}). Track your verified progression below.` : 'Register and build your student profile to start the 30-mark baseline test.')
+                + `<div class="cards">
+                    <div class="card"><span class="muted">30-Mark Diagnostic</span><div class="stat">${S.diagnostic ? S.diagnostic.score + '/30' : 'Pending'}</div><span class="muted">${S.diagnostic ? (S.diagnostic.interrupted || S.diagnostic.score < 21 ? 'Level: Beginner' : 'Level: Intermediate') : 'One attempt only'}</span></div>
+                    <div class="card"><span class="muted">Locked Roadmap</span><div class="stat">${S.passed}/4</div>${progress(S.passed * 25)}<span class="muted">90% mastery + coding per step</span></div>
+                    <div class="card"><span class="muted">3-Tier Certification</span><div class="stat">${S.final}/3</div><span class="muted">Beginner · Intermediate · Advanced</span></div>
+                    <div class="card"><span class="muted">HR Interview Pipeline</span><div class="stat">${S.shared && S.final === 3 ? 'Active' : 'Locked'}</div><span class="muted">${S.shared && S.final === 3 ? 'Shared with partner HRs' : 'Complete final certification'}</span></div>
+                </div>
+                <div class="card split">
+                    <div><h3>Next Required Action</h3><p class="muted">Follow the guided verification chain to unlock your certificate and direct HR interview eligibility.</p></div>
+                    ${btn('Continue Journey →', next)}
+                </div>
+                <div class="notice">This walkthrough demonstrates the complete product flow locally using built-in question banks and illustrative recruiter profiles.</div>`;
+        }
+
+        const sample = {
+            name: 'Aarav Sharma',
+            email: 'aarav@student.edu',
+            course: 'BCA (Computer Applications)',
+            semester: 'Semester 5',
+            skills: 'Java, SQL, HTML, OOP Basics',
+            domain: 'Java Backend Developer',
+            notes: 'Completed Core Java & DBMS coursework; building REST APIs',
+            stakes: '2 hrs/day study commitment, campus placement in 4 months',
+            explore: 'Backend engineering, Spring Boot, Microservices',
+            objective: 'Crack a verified Junior Java Developer role',
+            directive: 'Enforce 90% milestone mastery with hands-on coding'
+        };
+
+        const fields = [
+            ['name', 'Full Name'],
+            ['email', 'Student Email'],
+            ['course', 'Course / Degree'],
+            ['semester', 'Current Semester / Phase'],
+            ['skills', 'Current Technical Knowledge / Skills'],
+            ['domain', 'Target Domain Preference'],
+            ['notes', 'Academic Notes'],
+            ['stakes', 'Tech Stakes / Constraints'],
+            ['explore', 'Exploration Vectors'],
+            ['objective', 'Primary Objective'],
+            ['directive', 'System Directive']
+        ];
+
+        function profile() {
+            const v = S.profile || {};
+            return header('01 / Student Registration & Onboarding', 'Register & Capture Student Parameters', 'Students register first, then either upload a resume for automatic extraction or enter their academic and career parameters manually.')
+                + `<div class="card">
+                    <div class="split">
+                        <div><h3>Option A — Resume Auto-Extraction</h3><p class="muted">Upload a structured <code>.txt</code> resume or populate the sample candidate profile in one click.</p></div>
+                        <button class="ghost" onclick="fillSample()">Auto-Fill From Sample Resume</button>
+                    </div>
+                    <input type="file" accept=".txt,text/plain" onchange="readResume(this.files[0])">
+                    <p id="uploadMsg" class="muted" style="margin-top:8px"></p>
+                </div>
+                <form class="card" onsubmit="register(event)">
+                    <h2>Option B — Student Registration & Core Parameters</h2>
+                    <div class="fields">${fields.map(([k, l]) => `<label>${l}<input id="f_${k}" ${['name', 'email', 'course', 'skills'].includes(k) ? 'required' : ''} ${k === 'email' ? 'type="email"' : ''} value="${esc(v[k] || '')}" placeholder="${esc(l)}"></label>`).join('')}</div>
+                    <button class="primary" type="submit">Save & Launch 30-Mark Diagnostic →</button>
+                </form>`;
+        }
+
+        function fillSample() {
+            fields.forEach(([k]) => $('f_' + k).value = sample[k]);
+            $('uploadMsg').textContent = 'Resume data parsed into registration fields. Review and submit below.';
+        }
+
+        async function readResume(file) {
+            if (!file) return;
+            try {
+                const t = await file.text();
+                let n = 0;
+                fields.forEach(([k, l]) => {
+                    const line = t.split(/\r?\n/).find(x => x.toLowerCase().startsWith(k.toLowerCase() + ':') || x.toLowerCase().startsWith(l.toLowerCase() + ':'));
+                    if (line) {
+                        $('f_' + k).value = line.slice(line.indexOf(':') + 1).trim();
+                        n++;
+                    }
+                });
+                $('uploadMsg').textContent = `${n} fields extracted from resume. Review remaining fields manually.`;
+            } catch (e) {
+                $('uploadMsg').textContent = 'Unable to read resume file.';
+            }
+        }
+
+        function register(e) {
+            e.preventDefault();
+            if (S.diagnostic) {
+                alert('Registration parameters are locked after the baseline diagnostic begins. Reset walkthrough to test another student.');
+                return;
+            }
+            S.profile = Object.fromEntries(fields.map(([k]) => [k, $('f_' + k).value.trim()]));
+            save();
+            go('diagnostic');
+        }
+
+        const domainTracks = {
+            'Java Backend Developer': {
+                fit: '92% Match',
+                desc: 'Spring Boot, REST APIs, Relational SQL & Production Testing',
+                stages: [
+                    ['Java Fundamentals', 'Variables, loops, arrays, and methods', 'https://dev.java/learn/', 'System.out.println("Hello Forge");', 'Write a Java print statement outputting Hello Forge'],
+                    ['Object-Oriented Programming', 'Classes, inheritance, interfaces, and exception handling', 'https://dev.java/learn/', 'class Developer {}', 'Declare an empty Java class named Developer'],
+                    ['Databases & SQL Queries', 'Relational schemas, ACID transactions, WHERE & JOIN', 'https://www.postgresql.org/docs/current/', 'SELECT * FROM users WHERE active = 1;', 'Write a SQL SELECT query on users filtering active = 1'],
+                    ['Spring Boot & Microservices', 'Dependency injection, @RestController, and CI testing', 'https://spring.io/guides', '@RestController', 'Write the Spring annotation used to mark a REST controller']
+                ]
+            },
+            'Cloud & DevOps Engineer': {
+                fit: '84% Match',
+                desc: 'Containers, Kubernetes orchestration, CI/CD & Linux operations',
+                stages: [
+                    ['Linux & Networking Core', 'Shell scripting, processes, ports, and TLS basics', 'https://roadmap.sh/linux', 'chmod +x deploy.sh', 'Write the shell command to make deploy.sh executable'],
+                    ['Docker Containerization', 'Multi-stage Dockerfiles, layers, and compose', 'https://docs.docker.com/get-started/', 'FROM eclipse-temurin:17-jre', 'Write a Dockerfile FROM base image line for Java 17 JRE'],
+                    ['Kubernetes Workloads', 'Pods, Deployments, Services, Probes, and scaling', 'https://kubernetes.io/docs/home/', 'kubectl get pods', 'Write the kubectl command to list running pods'],
+                    ['CI/CD & Observability', 'Automated pipelines, Prometheus metrics, and alerts', 'https://docs.github.com/en/actions', 'runs-on: ubuntu-latest', 'Write the GitHub Actions key setting ubuntu-latest']
+                ]
+            },
+            'Full-Stack Systems Engineer': {
+                fit: '79% Match',
+                desc: 'TypeScript, React state architecture, REST integration & testing',
+                stages: [
+                    ['Modern TypeScript', 'Strict types, interfaces, generics, and async flows', 'https://www.typescriptlang.org/docs/', 'interface User { id: number; }', 'Define a TypeScript interface User with id: number'],
+                    ['React Components & Hooks', 'State hooks, effects, routing, and forms', 'https://react.dev/learn', 'useState', 'Name the React hook used for local component state'],
+                    ['API Auth & Security', 'JWT refresh rotation, CORS, and OWASP guards', 'https://owasp.org/www-project-top-ten/', 'Authorization: Bearer', 'Write the HTTP header prefix used for Bearer tokens'],
+                    ['Vitest & Production Build', 'Automated component tests and bundle optimization', 'https://vite.dev/guide/', 'vitest run', 'Write the CLI command to execute Vitest once']
+                ]
+            }
+        };
+
+        function currentStages() {
+            return (domainTracks[S.domain] || domainTracks['Java Backend Developer']).stages;
+        }
+
+        const trackTopics = {
+            'Java Backend Developer': [
+                ['0', 'Which keyword declares a class in Java?', 'class', 'struct', 'define'],
+                ['0', 'Which primitive stores true or false in Java?', 'boolean', 'String', 'double'],
+                ['0', 'Which loop executes at least once?', 'do-while', 'while', 'for'],
+                ['0', 'What is the starting index of a Java array?', '0', '1', '-1'],
+                ['1', 'Which keyword inherits a superclass in Java?', 'extends', 'implements', 'inherits'],
+                ['1', 'Which OOP concept hides internal object state?', 'Encapsulation', 'Iteration', 'Compilation'],
+                ['1', 'Which block handles a thrown runtime exception?', 'catch', 'final', 'static'],
+                ['2', 'Which SQL clause filters rows matching a condition?', 'WHERE', 'ORDER BY', 'GROUP BY'],
+                ['2', 'Which SQL clause combines rows across related tables?', 'JOIN', 'DROP', 'TRUNCATE'],
+                ['2', 'Which property guarantees atomic database commits?', 'ACID', 'HTML', 'CSS'],
+                ['3', 'Which annotation exposes a JSON REST controller in Spring?', '@RestController', '@Entity', '@Override'],
+                ['3', 'Which pattern decouples Spring bean construction?', 'Dependency Injection', 'Hardcoding', 'Polling'],
+                ['3', 'Which HTTP status code indicates a successful response?', '200', '404', '500']
+            ],
+            'Cloud & DevOps Engineer': [
+                ['0', 'Which command makes a shell script executable on Linux?', 'chmod +x', 'ls -la', 'cat'],
+                ['0', 'Which protocol secures HTTP traffic over TLS?', 'HTTPS', 'FTP', 'Telnet'],
+                ['0', 'Which file permission bit allows reading a file?', 'r', 'w', 'x'],
+                ['1', 'Which instruction defines the base image in a Dockerfile?', 'FROM', 'COPY', 'EXPOSE'],
+                ['1', 'Why use multi-stage Docker builds?', 'Smaller runtime images', 'Skip testing', 'Disable TLS'],
+                ['1', 'Which Docker tool runs multi-container local stacks?', 'docker compose', 'javac', 'grep'],
+                ['2', 'What is the smallest deployable compute unit in Kubernetes?', 'Pod', 'Bucket', 'Cookie'],
+                ['2', 'Which kubectl subcommand inspects pod status logs?', 'kubectl logs', 'kubectl init', 'kubectl ping'],
+                ['2', 'Which Kubernetes object routes external HTTP traffic?', 'Ingress', 'ConfigMap', 'Secret'],
+                ['3', 'Which GitHub Actions key chooses the runner OS?', 'runs-on', 'extends', 'import'],
+                ['3', 'Which open-source tool scrapes time-series metrics?', 'Prometheus', 'Notepad', 'Photoshop'],
+                ['3', 'What does CI stand for in DevOps?', 'Continuous Integration', 'Central Index', 'Code Inline']
+            ],
+            'Full-Stack Systems Engineer': [
+                ['0', 'Which TypeScript feature enforces compile-time contracts?', 'Interfaces & Strict Types', 'eval()', 'var hoisting'],
+                ['0', 'Which TS compiler flag flags unused local variables?', 'noUnusedLocals', 'allowJs', 'sourceMap'],
+                ['0', 'Which keyword awaits an async Promise resolution?', 'await', 'goto', 'sleep'],
+                ['1', 'Which React hook stores local component state?', 'useState', 'useSql', 'useThread'],
+                ['1', 'Which hook synchronizes side effects on dependency change?', 'useEffect', 'useStyle', 'useRoute'],
+                ['1', 'What prop helps React reconcile list items cleanly?', 'key', 'alt', 'placeholder'],
+                ['2', 'Which header carries a JWT on protected API requests?', 'Authorization: Bearer', 'Cookie-Only', 'X-Debug'],
+                ['2', 'Which OWASP defense stops DOM script injection?', 'Output Escaping', 'Disabling CORS', 'Plaintext OTP'],
+                ['2', 'Which HTTP status indicates unauthorized access?', '401', '200', '201'],
+                ['3', 'Which test runner executes fast JS/TS unit tests in Vite?', 'Vitest', 'Maven', 'Flyway'],
+                ['3', 'Which CLI command produces a production frontend bundle?', 'vite build', 'git init', 'docker ps'],
+                ['3', 'Which library tests React DOM accessibility roles?', 'React Testing Library', 'iText', 'HikariCP']
+            ]
+        };
+
+        function shuffle(a) {
+            const b = [...a];
+            for (let i = b.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [b[i], b[j]] = [b[j], b[i]];
+            }
+            return b;
+        }
+
+        function makeQuestions(type, idx, attempt) {
+            const bank = trackTopics[S.domain] || trackTopics['Java Backend Developer'];
+            let base = bank;
+            if (type === 'stage') {
+                const stepKey = String(idx);
+                base = [...bank.filter(x => x[0] === stepKey), ...shuffle(bank.filter(x => x[0] !== stepKey))];
+            } else {
+                base = shuffle(bank);
+            }
+            const out = base.slice(0, Math.min(7, base.length)).map(x => ({
+                q: x[1],
+                a: x[2],
+                opts: shuffle(x.slice(2))
+            }));
+            for (let i = 0; i < 3; i++) {
+                const n = 2 + Math.floor(Math.random() * 8) + attempt * 3 + i;
+                const m = 1 + Math.floor(Math.random() * 6);
+                const harder = attempt > 1 || (type === 'final' && idx > 0);
+                const ans = harder ? n * m + m : n + m;
+                out.push({
+                    q: harder
+                        ? `[Difficulty Tier ${attempt}] Trace output: int x = ${n}; x = x * ${m} + ${m}; What is x?`
+                        : `Trace output: int x = ${n}; x += ${m}; What is x?`,
+                    a: String(ans),
+                    opts: shuffle([String(ans), String(ans + 1), String(ans + m + 1)])
+                });
+            }
+            return shuffle(out);
+        }
+
+        function diagnostic() {
+            if (!S.profile) return gate('Complete student registration first', 'profile');
+            if (S.diagnostic) {
+                return header('02 / Live Diagnostic', 'Diagnostic Completed (One-Time Entry)', 'Single-attempt baseline assessment has been locked and scored.')
+                    + `<div class="card"><div class="stat">${S.diagnostic.score}/30</div><p>${S.diagnostic.interrupted ? 'Session interrupted by tab/focus loss — routed to Beginner starting track.' : 'Baseline telemetry and score recorded cleanly.'}</p>${btn('View Career Analysis & Domain Match →', 'report')}</div>`;
+            }
+            return header('02 / Monitored 30-Mark Diagnostic', 'AI Baseline Skill Assessment', 'One attempt only · 30 marks (10 questions × 3 marks) · Live desktop focus monitoring')
+                + `<div class="card">
+                    <div class="split"><h3>Proctoring & One-Time Attempt Rules</h3><span class="tag live">● Monitor Armed</span></div>
+                    <ul class="muted" style="margin:12px 0;padding-left:20px">
+                        <li><strong>Live Tab-Visibility Capture:</strong> Switching browser tabs or leaving the workspace during the diagnostic immediately submits and locks the attempt at 0/30.</li>
+                        <li><strong>Zero Second Chances:</strong> If interrupted or scored below 21/30, your roadmap starts strictly at the <strong>Beginner</strong> level instead of Intermediate.</li>
+                        <li><strong>Prototype Scope:</strong> Monitoring in this local preview uses browser <code>visibilitychange</code> events (no camera/mic access).</li>
+                    </ul>
+                    <label><input type="checkbox" id="consent"> I understand that leaving the window terminates my only diagnostic attempt.</label><br>
+                    <button class="primary" onclick="if($('consent').checked)start('diagnostic',0);else alert('Please confirm the monitoring rule first.')">Begin Monitored Diagnostic →</button>
+                </div>`;
+        }
+
+        let quizTimer = null;
+
+        function startTimer() {
+            if (quizTimer) clearInterval(quizTimer);
+            quizTimer = setInterval(() => {
+                if (!quiz) {
+                    clearInterval(quizTimer);
+                    quizTimer = null;
+                    return;
+                }
+                quiz.elapsed = (quiz.elapsed || 0) + 1;
+                const el = $('monitorClock');
+                if (el) {
+                    const mm = String(Math.floor(quiz.elapsed / 60)).padStart(2, '0');
+                    const ss = String(quiz.elapsed % 60).padStart(2, '0');
+                    el.textContent = `${mm}:${ss}`;
+                }
+            }, 1000);
+        }
+
+        function start(type, idx) {
+            if (quiz) return;
+            if (type === 'diagnostic' && (!S.profile || S.diagnostic)) return;
+            if (type === 'stage' && (idx !== S.passed || !S.codeDone[idx])) return;
+            if (type === 'final' && (S.passed !== 4 || idx !== S.final || S.finalTries[idx] >= [3, 3, 2][idx])) return;
+
+            const attempt = type === 'stage' ? ++S.tries[idx] : type === 'final' ? ++S.finalTries[idx] : 1;
+            if (type === 'diagnostic') {
+                S.diagnostic = { score: 0, interrupted: true };
+            }
+            save();
+            quiz = { type, idx, attempt, elapsed: 0, qs: makeQuestions(type, idx, attempt) };
+            page = 'quiz';
+            render();
+            startTimer();
+            window.scrollTo(0, 0);
+        }
+
+        function quizPage() {
+            if (!quiz) return gate('No active assessment', 'dashboard');
+            const q = quiz;
+            const title = q.type === 'diagnostic'
+                ? '30-Mark Baseline Diagnostic'
+                : q.type === 'stage'
+                    ? `Step ${q.idx + 1} Mastery Test`
+                    : `Final ${['Beginner', 'Intermediate', 'Advanced'][q.idx]} Certification Exam`;
+            return header('Active Assessment', title, `Attempt #${q.attempt} · 10 Dynamic Questions · ${q.type === 'diagnostic' ? '3 Marks Each (One Attempt)' : '90% Required to Unlock Next Stage'}`)
+                + `<div class="card split" style="background:#f0fdfa;border-color:#99f6e4">
+                    <div><span class="tag live">● Desktop Proctoring Active</span> <span class="muted" style="margin-left:8px">${q.type === 'diagnostic' ? 'Tab switch = immediate 0/30 termination' : `Dynamic Pool · Escalating Tier ${q.attempt}`}</span></div>
+                    <div class="row"><span class="muted">Focus: <strong>Verified</strong></span> · <span class="muted">Elapsed: <strong id="monitorClock">00:00</strong></span></div>
+                </div>`
+                + `<form onsubmit="event.preventDefault();finish(false)">${q.qs.map((x, i) => `<div class="question"><h3>${i + 1}. ${esc(x.q)}</h3>${x.opts.map(o => `<label><input type="radio" name="q${i}" value="${esc(o)}" required>${esc(o)}</label>`).join('')}</div>`).join('')}<button class="primary" type="submit">Submit Assessment</button></form>`;
+        }
+
+        function finish(interrupted) {
+            if (!quiz) return;
+            if (quizTimer) {
+                clearInterval(quizTimer);
+                quizTimer = null;
+            }
+            const q = quiz;
+            const correct = interrupted ? 0 : q.qs.filter((x, i) => document.querySelector('input[name=q' + i + ']:checked')?.value === x.a).length;
+            quiz = null;
+            const pct = correct * 10;
+            if (q.type === 'diagnostic') {
+                S.diagnostic = { score: correct * 3, interrupted };
+                page = 'report';
+            } else if (q.type === 'stage') {
+                S.scores.push({ stage: q.idx, attempt: q.attempt, pct });
+                if (pct >= 90 && !interrupted) S.passed++;
+                page = 'roadmap';
+            } else {
+                S.finalScores.push({ stage: q.idx, attempt: q.attempt, pct });
+                if (pct >= 90 && !interrupted) S.final++;
+                page = S.final === 3 ? 'certificate' : 'final';
+            }
+            S.events.push(`${q.type}: ${interrupted ? 'interrupted' : pct + '%'} (attempt ${q.attempt})`);
+            save();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && quiz?.type === 'diagnostic') finish(true);
+        });
+
+        function report() {
+            if (!S.diagnostic) return gate('Complete the 30-mark diagnostic first', 'diagnostic');
+            const d = S.diagnostic;
+            const startLevel = (d.interrupted || d.score < 21) ? 'Beginner' : 'Intermediate';
+            return header('03 / Career Analysis & Domain Match', 'Skill Baseline Report & Matched Domains', 'Based on your diagnostic result and registration parameters, choose your target domain roadmap below.')
+                + `<div class="cards">
+                    <div class="card"><span class="muted">Diagnostic Score</span><div class="stat">${d.score}/30</div>${progress(d.score / 30 * 100)}</div>
+                    <div class="card"><span class="muted">Assigned Entry Level</span><div class="stat">${startLevel}</div><p class="muted">${d.interrupted ? 'Interrupted attempt — forced Beginner entry' : (d.score < 21 ? 'Score under 21/30 — starts at Beginner foundation' : 'Score >= 21/30 — qualified for Intermediate track')}</p></div>
+                </div>
+                <div class="card">
+                    <h2>AI Domain Matching (Select Target Track)</h2>
+                    <p class="muted">Your preferred domain: <strong>${esc(S.profile?.domain || 'Java Backend Developer')}</strong></p>
+                    <div class="cards" style="margin-top:14px">
+                        ${Object.entries(domainTracks).map(([name, info]) => `
+                            <div class="card">
+                                <div class="split"><strong>${esc(name)}</strong><span class="tag">${info.fit}</span></div>
+                                <p class="muted" style="margin:10px 0">${esc(info.desc)}</p>
+                                <button class="${S.domain === name ? 'ghost' : 'primary'}" onclick="chooseDomain('${esc(name)}')">${S.domain === name ? 'Active Roadmap ✓' : 'Generate Roadmap →'}</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+        }
+
+        function chooseDomain(name) {
+            if (!S.diagnostic) return;
+            S.domain = name;
+            save();
+            go('roadmap');
+        }
+
+        function roadmap() {
+            if (!S.domain) return gate('Select a matched career domain first', 'report');
+            const stages = currentStages();
+            const latest = S.scores.at(-1);
+            return header('04 / Locked Step-by-Step AI Roadmap', `${esc(S.domain)} Roadmap`, 'Every step unlocks sequentially. Complete the coding exercise + score at least 90% on a dynamic test (unlimited harder retries) to unlock the next stage.')
+                + `<div class="card">
+                    <div class="split"><h2>Curriculum Mastery Progress</h2><strong style="color:var(--cyan)">${S.passed * 25}% Verified</strong></div>
+                    ${progress(S.passed * 25)}
+                    ${latest ? `<div class="notice ${latest.pct < 90 ? 'error' : ''}">Last Step Assessment: ${latest.pct}% — ${latest.pct >= 90 ? 'Mastery verified (≥90%). Next step unlocked.' : 'Below 90%. Next step remains locked; next retry uses harder dynamic questions.'}</div>` : ''}
+                    ${stages.map((s, i) => `
+                        <div class="step">
+                            <div class="num">${i < S.passed ? '✓' : i === S.passed ? (i + 1) : '🔒'}</div>
+                            <div class="info">
+                                <h3>Step ${i + 1}: ${esc(s[0])}</h3>
+                                <p class="muted">${i > S.passed ? 'Locked until Step ' + i + ' reaches 90% mastery.' : esc(s[1])}</p>
+                            </div>
+                            <button ${i > S.passed ? 'disabled' : ''} onclick="openLesson(${i})">${i < S.passed ? 'Review Step' : i === S.passed ? 'Open Step →' : 'Locked'}</button>
+                        </div>
+                    `).join('')}
+                </div>`
+                + (S.passed === 4 ? `<div class="card split"><div><h3>All 4 Roadmap Milestones Verified!</h3><p class="muted">Proceed to the 3-level Final Certification Exam.</p></div>${btn('Open 3-Level Final Exam →', 'final')}</div>` : '');
+        }
+
+        function openLesson(i) {
+            if (i > S.passed) return;
+            lessonIndex = i;
+            go('lesson');
+        }
+
+        function lesson() {
+            const stages = currentStages();
+            const i = lessonIndex;
+            const s = stages[i];
+            return header(`Step ${i + 1} / Learning & Verification`, s[0], s[1])
+                + `<div class="card">
+                    <h2>Recommended Learning Platforms</h2>
+                    <p class="muted">Curated study guides paired with partner educational resources:</p>
+                    <p>
+                        <a class="link" href="${s[2]}" target="_blank" rel="noopener">Official Docs ↗</a> ·
+                        <a class="link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0] + ' tutorial')}" target="_blank" rel="noopener">YouTube Courses ↗</a> ·
+                        <a class="link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT Study Assistant ↗</a>
+                    </p>
+                    <div class="partner-box">
+                        <div class="split"><strong>Featured Learning Partner · Sponsored Placement</strong><span class="tag partner">Partner Slot</span></div>
+                        <p class="muted" style="margin:6px 0 0">EdTech institutes and course creators can feature verified hands-on bootcamps directly inside high-intent student milestones.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Mandatory Coding Exercise</h2>
+                    <p>${esc(s[4])}:</p>
+                    <textarea id="code" placeholder="${esc(s[3])}">${S.codeDone[i] ? esc(s[3]) : ''}</textarea>
+                    <div class="row" style="margin-top:10px">
+                        <button onclick="checkCode(${i})">Run Code Check</button>
+                        <span id="codeResult" class="muted">${S.codeDone[i] ? 'Coding step verified ✓' : ''}</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Step Mastery Gate (90% Required)</h2>
+                    <p class="muted">Attempt #${S.tries[i] + 1} · Unlimited dynamic retries with escalating trace difficulty.</p>
+                    <div class="row">
+                        <button class="primary" id="testBtn" ${i !== S.passed || !S.codeDone[i] ? 'disabled' : ''} onclick="start('stage',${i})">Start Step ${i + 1} Mastery Test →</button>
+                        ${btn('Back to Roadmap', 'roadmap', '')}
+                    </div>
+                </div>`;
+        }
+
+        function checkCode(i) {
+            const expected = currentStages()[i][3];
+            const cleanInput = $('code').value.replace(/\s+/g, '');
+            const cleanExpected = expected.replace(/\s+/g, '');
+            if (cleanInput.includes(cleanExpected)) {
+                S.codeDone[i] = true;
+                save();
+                $('codeResult').textContent = 'Coding step verified ✓ Mastery test unlocked.';
+                if (i === S.passed) $('testBtn').disabled = false;
+            } else {
+                $('codeResult').textContent = `Check failed — expected: ${expected}`;
+            }
+        }
+
+        function finalPage() {
+            if (S.passed < 4) return gate('Pass all 4 roadmap steps at 90% first', 'roadmap');
+            const limits = [3, 3, 2];
+            const names = ['Beginner Verification', 'Intermediate Verification', 'Advanced Verification'];
+            const exhausted = S.final < 3 && S.finalTries[S.final] >= limits[S.final];
+            return header('05 / 3-Level Final Certification', 'Final Mastery Exams', 'Pass all 3 tiers (Beginner: 3 attempts · Intermediate: 3 attempts · Advanced: 2 attempts) at 90% to earn your verified certificate.')
+                + `<div class="card">
+                    ${names.map((t, i) => `
+                        <div class="step">
+                            <div class="num">${i < S.final ? '✓' : i + 1}</div>
+                            <div class="info">
+                                <h3>${t}</h3>
+                                <p class="muted">Attempts used: ${S.finalTries[i]} / ${limits[i]} max · 90% pass threshold</p>
+                            </div>
+                            <button ${i !== S.final || S.finalTries[i] >= limits[i] ? 'disabled' : ''} onclick="start('final',${i})">${i < S.final ? 'Passed ✓' : i > S.final ? 'Locked' : S.finalTries[i] >= limits[i] ? 'Attempts Exhausted' : 'Start Exam →'}</button>
+                        </div>
+                    `).join('')}
+                    ${S.finalScores.length ? `<div class="notice">Latest Final Exam Score: ${S.finalScores.at(-1).pct}%</div>` : ''}
+                    ${exhausted ? `<div class="notice error split"><span>All attempts exhausted for ${names[S.final]}. Academic policy review required before re-attempt.</span><button onclick="S.finalTries[S.final]=0;save();render()">Policy Review Reset (Demo)</button></div>` : ''}
+                </div>`
+                + (S.final === 3 ? btn('Open Verified Certificate & HR Share →', 'certificate') : '');
+        }
+
+        function certificate() {
+            if (S.final < 3) return gate('Complete all 3 final exam tiers first', 'final');
+            return header('06 / Verified Credential & AI Knowledge Report', 'Certificate of Skill Mastery', 'Verified portfolio report ready to share directly with partner HR hiring teams.')
+                + `<div class="certificate">
+                    <img src="logo-brand.png" alt="FutureForge AI" style="height:34px;margin:0 auto 10px;display:block">
+                    <div class="eyebrow">Verified Competency Credential</div>
+                    <h2>Certificate of Completion</h2>
+                    <p>This certifies that</p>
+                    <h1>${esc(S.profile?.name)}</h1>
+                    <p>has mastered the verified <strong>${esc(S.domain)}</strong> pathway</p>
+                    <strong>4 Locked Roadmap Steps (90%+) · 3 Final Certification Tiers · Coding Verified</strong>
+                    <p class="muted" style="margin-top:10px">Demo Prototype Certificate · ${esc(S.profile?.course || '')}</p>
+                </div>
+                <div class="card no-print">
+                    <h2>AI Knowledge & Verification Report</h2>
+                    <p><strong>Baseline Diagnostic:</strong> ${S.diagnostic.score}/30 · <strong>Roadmap Mastery:</strong> ${S.passed}/4 · <strong>Final Exams:</strong> ${S.final}/3</p>
+                    <p class="muted"><strong>Captured AI Knowledge Trail:</strong> ${S.events.map(esc).join(' · ') || 'Sample verified record'}</p>
+                    <div class="row">
+                        <button onclick="window.print()">Print / Save Certificate PDF</button>
+                        <button onclick="downloadReport()">Download AI Skill Report (.json)</button>
+                    </div>
+                    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+                    <label><input type="checkbox" ${S.shared ? 'checked' : ''} onchange="S.shared=this.checked;save();render()"> Send my verified certificate and AI skill report directly to linked HR hiring teams</label>
+                    <div style="margin-top:14px">${btn('Open Recruiter Portal (Direct HR View) →', 'hr')}</div>
+                </div>`;
+        }
+
+        function downloadReport() {
+            const payload = {
+                prototype: true,
+                student: S.profile?.name,
+                course: S.profile?.course,
+                domain: S.domain,
+                diagnostic: S.diagnostic,
+                roadmapScores: S.scores,
+                finalScores: S.finalScores
+            };
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+            a.download = 'FutureForge-verified-skill-report.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        function hr() {
+            const hasCandidate = S.shared && S.final === 3;
+            return header('Recruiter Overview', 'Recruiter Portal', 'Solving the 90% resume rejection problem: verified students bypass unscreened resume piles and move straight to HR interviews.')
+                + `<div class="compare">
+                    <div class="card"><h3>Traditional Job Portals</h3><p class="muted">90%+ of student resumes are filtered out unseen because recruiters cannot trust self-written bullet points.</p></div>
+                    <div class="card" style="border-color:var(--cyan)"><h3>FutureForge Direct HR Pipeline</h3><p class="muted">Every candidate arrives with a 30-mark baseline, 90%-verified step history, coding proofs, and 3-tier exam certificate—ready for direct interviews.</p></div>
+                </div>
+                <div class="cards" style="margin-top:16px">
+                    <div class="card"><span class="muted">Verified Candidates Received</span><div class="stat">${hasCandidate ? 1 : 0}</div></div>
+                    <div class="card"><span class="muted">Direct Interviews Scheduled</span><div class="stat">${S.interview ? 1 : 0}</div></div>
+                </div>
+                <div class="card split">
+                    <div><h3>${hasCandidate ? `${esc(S.profile.name)} is ready for direct HR review` : 'Waiting for Verified Candidate'}</h3><p class="muted">${hasCandidate ? 'Inspect the full AI skill report, coding proofs, or schedule a direct interview.' : 'Complete the student workflow or click Load Completed Candidate to preview the HR workflow.'}</p></div>
+                    ${hasCandidate ? btn('Inspect Verified Candidates →', 'hr_candidates') : `<button class="primary" onclick="loadSample();go('hr_candidates')">Load Verified Candidate →</button>`}
+                </div>`;
+        }
+
+        function hrCandidates() {
+            if (!(S.shared && S.final === 3)) {
+                return header('01 / Verified Candidates', 'Candidate Verification Queue', 'Review skill-verified students ready for direct HR interviews.')
+                    + `<div class="card"><h3>No Shared Verified Candidate Yet</h3><p class="muted">Complete the 3-level final exam and share your report from the Certificate view—or click <strong>Load Completed Candidate</strong> in the sidebar.</p>${btn('Back to HR Overview', 'hr', '')}</div>`;
+            }
+            return header('01 / Verified Candidates', 'Candidate AI Skill & Certificate Review', 'Candidates who cleared all 4 locked steps (≥90%) and all 3 final certification exams.')
+                + `<div class="card">
+                    <div class="split"><div><h2>${esc(S.profile.name)}</h2><p class="muted">${esc(S.domain)} · ${esc(S.profile.course)} · ${esc(S.profile.semester)}</p></div><span class="tag live">Direct Interview Ready</span></div>
+                    <p><strong>AI Verification Breakdown:</strong> Diagnostic ${S.diagnostic.score}/30 · Roadmap ${S.passed}/4 Steps (≥90%) · Coding ${Object.keys(S.codeDone).length}/4 Verified · Final Exams ${S.final}/3 Tiers Certified</p>
+                    <p><strong>Verified Skills:</strong> ${esc(S.profile.skills)}</p>
+                    <p class="muted"><strong>Career Objective:</strong> ${esc(S.profile.objective || 'Software Engineering Role')}</p>
+                    <div class="row">
+                        ${btn('Proceed to Schedule Interview →', 'hr_interviews')}
+                        <button onclick="downloadReport()">Download AI Skill Report</button>
+                        ${btn('View Certificate', 'certificate', '')}
+                    </div>
+                </div>`;
+        }
+
+        function hrInterviews() {
+            if (!(S.shared && S.final === 3)) {
+                return header('02 / Direct Interviews', 'Direct Interview Scheduler', 'Schedule direct interviews with verified FutureForge candidates.')
+                    + `<div class="card"><h3>No Verified Candidate Selected</h3><p class="muted">A verified candidate must share their certificate before an interview can be scheduled.</p>${btn('Back to HR Overview', 'hr', '')}</div>`;
+            }
+            return header('02 / Direct Interviews', 'Direct Interview Scheduler', 'Bypass resume screening and book a direct technical or HR interview slot.')
+                + `<div class="card">
+                    <div class="split"><h3>Candidate: ${esc(S.profile.name)}</h3><span class="tag">${esc(S.domain)}</span></div>
+                    <form onsubmit="schedule(event)" style="margin-top:14px">
+                        <div class="fields">
+                            <label>Interview Date & Time<input id="interviewTime" type="datetime-local" value="${esc(S.interview?.time || '')}" required></label>
+                            <label>Format<select id="interviewMode"><option ${S.interview?.mode === 'Direct Technical Interview (Video)' ? 'selected' : ''}>Direct Technical Interview (Video)</option><option ${S.interview?.mode === 'On-Site Hiring Panel' ? 'selected' : ''}>On-Site Hiring Panel</option></select></label>
+                        </div>
+                        <button class="primary" type="submit">${S.interview ? 'Update Interview Slot' : 'Schedule Direct Interview →'}</button>
+                    </form>
+                    ${S.interview ? `<div class="notice">Direct interview confirmed for <strong>${esc(S.interview.time.replace('T', ' '))}</strong> (${esc(S.interview.mode)}).</div>` : ''}
+                </div>`;
+        }
+
+        function schedule(e) {
+            e.preventDefault();
+            if (!S.shared || S.final !== 3) return;
+            S.interview = { time: $('interviewTime').value, mode: $('interviewMode').value };
+            save();
+            render();
+        }
+
+        function loadSample() {
+            if (!confirm('Load a completed verified candidate to preview the Certificate & Direct HR Pipeline?')) return;
+            S = fresh();
+            Object.assign(S, {
+                profile: { ...sample },
+                diagnostic: { score: 24, interrupted: false },
+                domain: 'Java Backend Developer',
+                passed: 4,
+                tries: [1, 2, 1, 1],
+                scores: [{ stage: 0, attempt: 1, pct: 100 }, { stage: 1, attempt: 1, pct: 80 }, { stage: 1, attempt: 2, pct: 90 }, { stage: 2, attempt: 1, pct: 100 }, { stage: 3, attempt: 1, pct: 90 }],
+                final: 3,
+                finalTries: [1, 1, 1],
+                finalScores: [{ stage: 0, attempt: 1, pct: 90 }, { stage: 1, attempt: 1, pct: 100 }, { stage: 2, attempt: 1, pct: 90 }],
+                events: ['diagnostic: 80% (24/30)', '4/4 roadmap milestones verified >=90%', '3/3 final tiers certified'],
+                shared: true,
+                codeDone: { 0: true, 1: true, 2: true, 3: true }
+            });
+            save();
+            go('certificate');
+        }
+
+        render();
+    </script>
+</body>
+
+</html>
