@@ -94,14 +94,14 @@
         }
 
         .brand-logo {
-            height: 38px;
+            height: 56px;
             width: auto;
             display: block;
             object-fit: contain
         }
 
         .top {
-            height: 76px;
+            height: 84px;
             border-bottom: 1px solid var(--line);
             display: flex;
             align-items: center;
@@ -193,7 +193,7 @@
         .layout {
             display: grid;
             grid-template-columns: 252px minmax(0, 1fr);
-            min-height: calc(100vh - 76px);
+            min-height: calc(100vh - 84px);
             background: var(--bg)
         }
 
@@ -440,32 +440,6 @@
             text-decoration: none
         }
 
-        .flow-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 12px;
-            margin-top: 14px
-        }
-
-        .flow-node {
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 14px;
-            background: #fbfdfe;
-            position: relative
-        }
-
-        .flow-node .badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--cyan);
-            background: #e6f7fa;
-            padding: 2px 8px;
-            border-radius: 20px;
-            margin-bottom: 8px
-        }
-
         .compare {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -536,7 +510,7 @@
             }
 
             .brand-logo {
-                height: 30px
+                height: 42px
             }
 
             .card {
@@ -952,10 +926,15 @@
                 const m = 1 + Math.floor(Math.random() * 6);
                 const harder = attempt > 1 || (type === 'final' && idx > 0);
                 const ans = harder ? n * m + m : n + m;
+                const expr = S.domain === 'Cloud & DevOps Engineer'
+                    ? (harder ? `REPLICAS=$((${n} * ${m} + ${m})); echo $REPLICAS` : `REPLICAS=$((${n} + ${m})); echo $REPLICAS`)
+                    : S.domain === 'Full-Stack Systems Engineer'
+                        ? (harder ? `let x = ${n}; x = x * ${m} + ${m}; // value of x?` : `let x = ${n}; x += ${m}; // value of x?`)
+                        : (harder ? `int x = ${n}; x = x * ${m} + ${m}; What is x?` : `int x = ${n}; x += ${m}; What is x?`);
                 out.push({
                     q: harder
-                        ? `[Difficulty Tier ${attempt}] Trace output: int x = ${n}; x = x * ${m} + ${m}; What is x?`
-                        : `Trace output: int x = ${n}; x += ${m}; What is x?`,
+                        ? `[Difficulty Tier ${attempt}] Trace output: ${expr}`
+                        : `Trace output: ${expr}`,
                     a: String(ans),
                     opts: shuffle([String(ans), String(ans + 1), String(ans + m + 1)])
                 });
@@ -1094,6 +1073,21 @@
 
         function chooseDomain(name) {
             if (!S.diagnostic) return;
+            if (S.domain && S.domain !== name) {
+                const hasProgress = S.passed > 0 || S.final > 0 || Object.keys(S.codeDone).length > 0;
+                if (hasProgress && !confirm(`Switch from ${S.domain} to ${name}? Your roadmap progress on the previous track will reset.`)) {
+                    return;
+                }
+                S.passed = 0;
+                S.tries = [0, 0, 0, 0];
+                S.scores = [];
+                S.codeDone = {};
+                S.final = 0;
+                S.finalTries = [0, 0, 0];
+                S.finalScores = [];
+                S.shared = false;
+                S.interview = null;
+            }
             S.domain = name;
             save();
             go('roadmap');
@@ -1206,7 +1200,7 @@
             if (S.final < 3) return gate('Complete all 3 final exam tiers first', 'final');
             return header('06 / Verified Credential & AI Knowledge Report', 'Certificate of Skill Mastery', 'Verified portfolio report ready to share directly with partner HR hiring teams.')
                 + `<div class="certificate">
-                    <img src="logo-brand.png" alt="FutureForge AI" style="height:34px;margin:0 auto 10px;display:block">
+                    <img src="logo-brand.png" alt="FutureForge AI" style="height:60px;margin:0 auto 12px;display:block">
                     <div class="eyebrow">Verified Competency Credential</div>
                     <h2>Certificate of Completion</h2>
                     <p>This certifies that</p>
